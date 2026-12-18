@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>{{PROJECT}} demo</title>
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6875;--line:#cfd7df;--acc:#0b63ce;--own:#0a7a4b;--card:#f5f7f9}
+body.dark{--bg:#10161d;--fg:#eef2f6;--mut:#a3afbb;--line:#2f3c49;--acc:#6cb2ff;--own:#5fd39a;--card:#18212b}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 40px;background:var(--bg);color:var(--fg);font:18px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+h1{margin:0;font-size:40px}
+.tag{margin:6px 0 22px;color:var(--mut);font-size:22px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px}
+.node{padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
+.node small{display:block;font-weight:400;color:var(--mut)}
+.arrow{font-size:26px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.card{padding:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);transition:opacity .2s}
+.card h2{margin:0;font-size:22px}
+.own{border-color:var(--own)}
+.by{margin:2px 0 8px;color:var(--mut)}
+.badge{margin-left:6px;padding:1px 8px;border:1px solid var(--mut);border-radius:99px;font-size:13px}
+.label{margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+pre{margin:4px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);white-space:pre-wrap;word-break:break-word;font:15px/1.4 ui-monospace,Consolas,monospace}
+.on{border-color:var(--acc);outline:3px solid var(--acc)}
+.spot .card:not(.on){opacity:.3}
+footer{margin-top:26px;padding-top:14px;border-top:2px solid var(--line)}
+footer h3{margin:0 0 6px}
+footer ul{margin:0 0 8px;padding-left:20px}
+.note{color:var(--mut);font-size:15px;margin:4px 0}
+</style>
+</head>
+<body>
+<h1>{{PROJECT}}</h1>
+<p class='tag'>{{TAGLINE}}</p>
+<div class='flow'>
+<!-- FLOW: repeat node + arrow per step; no arrow after the last node -->
+<div class='node' data-step='1'>1. {{SHORT_NAME}}<small>{{SELLER_OR_OUR_WORK}}</small></div>
+<span class='arrow'>&rarr;</span>
+</div>
+<div class='cards'>
+<!-- CARD: repeat per step -->
+<section class='card' data-step='1'>
+<h2>1. {{LISTING_NAME}}</h2>
+<p class='by'>by {{SELLER}} &middot; {{KIND}}<span class='badge'>{{BADGE}}</span></p>
+<p>{{ROLE}}</p>
+<div class='label'>Sample input</div>
+<pre>{{INPUT}}</pre>
+<div class='label'>Sample output</div>
+<pre>{{OUTPUT}}</pre>
+</section>
+</div>
+<footer>
+<h3>Credits</h3>
+<ul>
+<!-- CREDIT: repeat per bought component -->
+<li><b>{{LISTING_NAME}}</b> by {{SELLER}}: {{SHORT_ROLE}}</li>
+</ul>
+<p>{{OWN_WORK_LINE}}</p>
+<p class='note'>{{SELLER_LINE}}</p>
+<p class='note'>Samples were pasted by the team. Each badge says where its sample came from. This page is static and does not call the agents.</p>
+<p class='note'>Keys: Right/Left = spotlight next/previous step, Esc = overview, D = dark, or click a step.</p>
+</footer>
+<script>
+(function(){
+var n=0,max=document.querySelectorAll('.card').length;
+function show(i){
+n=i;
+document.body.classList.toggle('spot',n>0);
+document.querySelectorAll('[data-step]').forEach(function(e){e.classList.toggle('on',+e.dataset.step===n)});
+var c=document.querySelector('.card.on');
+if(c)c.scrollIntoView({behavior:'smooth',block:'center'});else window.scrollTo(0,0);
+}
+document.querySelectorAll('.node').forEach(function(e){e.onclick=function(){show(+e.dataset.step)}});
+document.onkeydown=function(k){
+if(k.key==='ArrowRight')show(Math.min(max,n+1));
+else if(k.key==='ArrowLeft')show(Math.max(0,n-1));
+else if(k.key==='Escape')show(0);
+else if(k.key==='d'||k.key==='D')document.body.classList.toggle('dark');
+};
+})();
+</script>
+</body>
+</html>
