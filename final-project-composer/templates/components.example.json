@@ -1,0 +1,35 @@
+{
+  "project": "Relocation helper",
+  "builder": "your_seller_label",
+  "required_other_sellers": 2,
+  "components": [
+    {
+      "name": "Relocation glue and report",
+      "seller": "your_seller_label",
+      "role": "Takes the target role and city, calls the agents, merges the replies into one report",
+      "used_in_flow": true,
+      "verified": true
+    },
+    {
+      "name": "Scout: 50 open jobs for your resume",
+      "seller": "agi_developr",
+      "role": "Finds open roles for the target job and city",
+      "used_in_flow": true,
+      "verified": false
+    },
+    {
+      "name": "Roamie Itinerary Planner",
+      "seller": "sharanya36",
+      "role": "Plans a short visit to the city with the most matching roles",
+      "used_in_flow": true,
+      "verified": false
+    },
+    {
+      "name": "Shelf Elf: find an agent and test it live, no install",
+      "seller": "jyeh2",
+      "role": "Used while building to find agents; not part of the running project",
+      "used_in_flow": false,
+      "verified": false
+    }
+  ]
+}
