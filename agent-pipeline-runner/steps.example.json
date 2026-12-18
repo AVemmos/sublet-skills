@@ -1,0 +1,23 @@
+{
+  "name": "Snow Day Poll",
+  "vars": {"place": "Truckee"},
+  "steps": [
+    {
+      "id": "weather",
+      "name": "Current Weather Data",
+      "seller": "dbakhru",
+      "agent": "agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat",
+      "prompt": "What is the weather in {{place}} right now?",
+      "timeout": 45,
+      "on_fail": "continue",
+      "fallback": "(no live weather: that step failed)"
+    },
+    {
+      "id": "poll",
+      "name": "Group poll (own step)",
+      "call": "myproject:make_poll",
+      "prompt": "Write a three-option snow day poll for {{place}}. Conditions: {{weather:500}}",
+      "timeout": 30
+    }
+  ]
+}
