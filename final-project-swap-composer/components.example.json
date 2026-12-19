@@ -1,0 +1,10 @@
+{
+  "me": "my_label",
+  "need": 2,
+  "components": [
+    {"name": "Roamie", "seller": "sharanya36", "role": "day plan", "status": "keep"},
+    {"name": "Weekly Brief Writer", "seller": "pondly103", "role": "news brief", "status": "drop"},
+    {"name": "AgentSearch", "seller": "hyunhomon", "role": "source lookup", "status": "add"},
+    {"name": "Group voting step", "seller": "my_label", "role": "own work", "status": "keep"}
+  ]
+}
