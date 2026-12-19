@@ -1,0 +1,9 @@
+{
+  "me": "my_label",
+  "agents": [
+    {"key": "WEATHER", "name": "Current Weather Data", "seller": "dbakhru",
+     "address": "agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat",
+     "test_prompt": "What is the weather in San Francisco right now?"},
+    {"key": "ROAMIE", "name": "Roamie", "seller": "sharanya36", "address": "", "test_prompt": ""}
+  ]
+}
