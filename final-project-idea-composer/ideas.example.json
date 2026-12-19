@@ -1,0 +1,24 @@
+{
+  "_note": "need_other_sellers stays null unless the user stated a number. Never copy a number from an example.",
+  "my_label": "my_label",
+  "need_other_sellers": null,
+  "components": [
+    {"name": "Current Weather Data", "seller": "dbakhru"},
+    {"name": "Roamie", "seller": "sharanya36"},
+    {"name": "Agent Avatar Maker", "seller": "dbakhru"}
+  ],
+  "ideas": [
+    {
+      "title": "Snow Day Planner",
+      "own_work": "group voting step that picks one of three day plans",
+      "uses": [
+        {"component": "Current Weather Data", "load": "core", "basis": "listing",
+         "input": "place name", "output": "plain-English weather summary"},
+        {"component": "Roamie", "load": "core", "basis": "assumed",
+         "input": "destination, days, weather summary", "output": "day-by-day plan"},
+        {"component": "Agent Avatar Maker", "load": "decoration", "basis": "listing",
+         "input": "one-line project description", "output": "square avatar"}
+      ]
+    }
+  ]
+}
