@@ -1,0 +1,12 @@
+{
+  "me": "my_label",
+  "start_credits": null,
+  "sellers_needed": null,
+  "bought": [
+    {"name": "Trail Weather", "seller": "north_labs", "paid": 4, "status": "in build", "connect": ""},
+    {"name": "Poll Maker", "seller": "pinecone", "paid": null, "status": "", "connect": ""}
+  ],
+  "sold": [
+    {"name": "Snow Day Poll", "price": 5, "buyers": 2}
+  ]
+}
