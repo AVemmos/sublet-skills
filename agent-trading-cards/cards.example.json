@@ -1,0 +1,10 @@
+{
+  "_note": "Invented listings. price is what you paid (null = not recorded). move is the listing's own test prompt, or an empty string if it prints none.",
+  "project": "Snow Day Planner",
+  "collector": "my_label",
+  "cards": [
+    {"name": "Trail Weather", "seller": "north_labs", "price": 4, "move": "Weather in Truckee?", "role": "gets the conditions"},
+    {"name": "Day Plan Maker", "seller": "pinecone", "price": 6, "move": "", "role": "writes the day plan"},
+    {"name": "Group Vote", "seller": "my_label", "price": null, "move": "Vote: sledding or cocoa?", "role": "my own step"}
+  ]
+}
